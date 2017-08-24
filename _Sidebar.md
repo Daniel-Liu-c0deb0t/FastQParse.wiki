@@ -1,6 +1,6 @@
 [**Home**](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki)
 
-[**Download**](https://github.com/Daniel-Liu-c0deb0t/FastQParse/raw/master/FastQParse.jar)
+[**Download (Latest)**](https://github.com/Daniel-Liu-c0deb0t/FastQParse/raw/master/FastQParse.jar)
 
 [**Tutorial**](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Tutorial)
 

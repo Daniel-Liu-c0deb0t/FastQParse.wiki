@@ -13,7 +13,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--pairmerge``` or ```-m```: Merge paired-ends reads according to their quality score after demultiplexing. By default uses algorithm 1 for finding the best merge location.
     - ```--altmerge```: Use an alternative algorithm for finding the best merge location (algorithm 2).
     - ```--maxedit``` or ```-e```: Maximum number of edits between two sequences to count as match. Defaults to 1.
-    - ```--noindels```: Do not allow insertions and deletions, and only accept substitutions.
+    - ```--indels```: Allow insertions and deletions, in addition to substitutions.
     - ```--keepfirst``` or ```-k```: Keep the first encountered read when there are duplicates.
     - ```--keepbest``` or ```-K```: Keep the read with best quality score when there are duplicates.
     - ```--savedup```: Save removed duplicates as gzipped files.
@@ -83,7 +83,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--qfilter```: Threshold for removing sequences with lower quality. By default uses algorithm 1.
     - ```--altqfilter```: Use algorithm 2 when removing reads with lower quality.
     - ```--maxedit``` or ```-e```: Maximum number of edits between two sequences to count as match. Defaults to 1.
-    - ```--noindels```: Do not allow insertions and deletions, and only accept substitutions.
+    - ```--indels```: Allow insertions and deletions, in addition to substitutions.
     - ```--minlen```: Minimum length of a read. Reads with a shorter length are removed. Defaults to 0.
     - ```--maxlen```: Maximum length of a read. Reads with a longer length are removed. Defaults to 2^31 (very big number).
     - ```--non```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.

@@ -36,6 +36,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
     - ```--maxoffset```: The barcode, enzyme, and random matching can start at an offset position from 0 up to maxoffset (depends on which offset makes the barcode/enzyme match better). Default is 0.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
+	- ```--wildcard```: Allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will not match any other base pair.
     - ```--checkreversed```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this when providing a sample file that also contains reversed barcodes or enzymes.
     - ```--cleardir```: Completely clears the output directory! Be very careful so that it doesn't delete anything important!
     - ```--savetemp```: Save the temporary .gz files that are generated after demultiplexing and before removing duplicates. By default these will be deleted after removing the duplicates and generating the final output files.
@@ -69,6 +70,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--gzip``` or ```-gz```: Gzip the output file.
     - ```--maxedit``` or ```-e```: Maximum number of edits between two sequences to count as match. Defaults to 1.
     - ```--altmerge```: Use an alternative algorithm for finding the best merge location (algorithm 2).
+	- ```--wildcard```: Allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will not match any other base pair.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads.
 
 - **```--filter``` or ```-f```: Combination of quality trim, remove adapters, and other features on one file.**
@@ -95,4 +97,5 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--other_trim_mode```: Use an alternative algorithm for quality trimming (algorithm 2).
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
+	- ```--wildcard```: Allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will not match any other base pair.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads.

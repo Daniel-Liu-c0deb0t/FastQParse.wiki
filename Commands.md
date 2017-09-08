@@ -30,7 +30,8 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--radapterstart``` or ```-z```: Specify any number of adapters and they will all be treated as 3' adapters for reversed reads. Add a '^' before a sequence to signify that it is anchored to the 3' end.
     - ```--radapterend``` or ```-Z```: Specify any number of adapters and they will all be treated as 5' adapters for reversed reads. Add a '$' after a sequence to signify that it is anchored to the 5' end.
     - ```--altadapter```: Use algorithm 2 to determine the adapter location.
-    - ```--minoverlap```: Minimum overlap at the ends of each read when removing adapters and matching for barcode. Defaults to 2^31 (very big number).
+    - ```--minoverlapa```: Minimum overlap at the ends of each read when removing adapters. Defaults to 2^31 (very big number).
+	- ```--minoverlapb```: Minimum overlap at the ends of each read when matching for barcode. Defaults to 2^31 (very big number).
     - ```--qtrim``` or ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
     - ```--altqtrim```: Use an alternative algorithm for quality trimming (algorithm 2).
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
@@ -92,7 +93,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--fadapterstart``` or ```-a```: Specify any number of adapters and they will all be treated as 5' adapters for forwards reads. Add a '^' before a sequence to signify that it is anchored to the 5' end.
     - ```--fadapterend``` or ```-A```: Specify any number of adapters and they will all be treated as 3' adapters for forwards reads. Add a '$' after a sequence to signify that it is anchored to the 3' end.
     - ```--altadapter```: Use algorithm 2 to determine the adapter location.
-    - ```--minoverlap```: Minimum overlap at the ends of each read when removing adapters. Defaults to 2^31 (very big number).
+    - ```--minoverlapa```: Minimum overlap at the ends of each read when removing adapters. Defaults to 2^31 (very big number).
     - ```--qtrim``` or ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
     - ```--other_trim_mode```: Use an alternative algorithm for quality trimming (algorithm 2).
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.

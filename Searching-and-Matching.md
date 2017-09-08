@@ -1,4 +1,4 @@
-The program supports both Hamming distance (substitutions only, ```--noindels```) and Levenshtein distance (insertions, deletions, and substitutions) for matching and searching. For both distance metrics, the weight of the operations is 1 edit.
+The program supports both Hamming distance (substitutions only) and Levenshtein distance (insertions, deletions, and substitutions, ```--indels```) for matching and searching. For both distance metrics, the weight of the operations is 1 edit.
 
 ### Matching:
 The [Wagner-Fischer](https://en.wikipedia.org/wiki/Wagner%E2%80%93Fischer_algorithm) dynamic programming algorithm is used to find the Levenshtein distance. The algorithm is modified to only use two rows when calculating the edit distance to save memory. For Hamming distance, a very simple algorithm to count the number of differences is used.
@@ -50,4 +50,4 @@ But what if the program needs to have free offsets up to a certain point, and th
 ```
 That is how the array would look like if the program can have up to 3 insertion edits (offset) for free. After that, insertion edits cost 1. With that algorithm, a list of candidate barcodes and their end positions can be accurately found (```--maxoffset``` and ```--maxedit``` affect the algorithm). Then the program will try to find an enzyme after each barcode, and for all of the barcode/enzyme pairs, find the one that ends at the largest index. To match the barcode, the program searches in the range, [0, offset + barcode length + max edit), of the current read with an offset specified by ```--maxoffset```. To match the enzyme, the program searches in the range, [barcode end, offset + barcode end + enzyme length + max edit), of the current read with an offset of 0. Note that the offset is included in the enzyme matching to match more reads.
 
-To allow semi-global alignment, the string to be searched is padded with 'N'. Use ```--minoverlap``` to adjust the minimum overlap during semi-global alignment to reduce the number of false positive matches.
+To allow semi-global alignment, the string to be searched is padded with extra characters. Use ```--minoverlapb``` to adjust the minimum overlap during semi-global alignment to reduce the number of false positive matches.

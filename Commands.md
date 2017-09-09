@@ -12,7 +12,9 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--gzip``` or ```-gz```: Gzip the output files.
     - ```--pairmerge``` or ```-m```: Merge paired-ends reads according to their quality score after demultiplexing. By default uses algorithm 1 for finding the best merge location.
     - ```--altmerge```: Use an alternative algorithm for finding the best merge location (algorithm 2).
-    - ```--maxedit``` or ```-e```: Maximum number of edits between two sequences to count as match. Defaults to 1.
+    - ```--maxeditb```: Maximum number of edits between two sequences to count as match for barcodes/enzymes. Defaults to 1.
+	- ```--maxedita```: Maximum number of edits between two sequences to count as match for adapters. Defaults to 1.
+	- ```--maxeditm```: Maximum number of edits between two sequences to count as match for merging paired-end reads. Defaults to 1.
     - ```--indels```: Allow insertions and deletions, in addition to substitutions.
     - ```--keepfirst``` or ```-k```: Keep the first encountered read when there are duplicates.
     - ```--keepbest``` or ```-K```: Keep the read with best quality score when there are duplicates.
@@ -70,7 +72,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
   *Optional commands:*
     - ```--output``` or ```-o```: Output directory. Defaults to the directory of the first input file.
     - ```--gzip``` or ```-gz```: Gzip the output file.
-    - ```--maxedit``` or ```-e```: Maximum number of edits between two sequences to count as match. Defaults to 1.
+	- ```--maxeditm```: Maximum number of edits between two sequences to count as match for merging paired-end reads. Defaults to 1.
     - ```--altmerge```: Use an alternative algorithm for finding the best merge location (algorithm 2).
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads.
@@ -86,7 +88,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--overwrite``` or ```-O```: Overwrite the input file.
     - ```--qfilter```: Threshold for removing sequences with lower quality. By default uses algorithm 1.
     - ```--altqfilter```: Use algorithm 2 when removing reads with lower quality.
-    - ```--maxedit``` or ```-e```: Maximum number of edits between two sequences to count as match. Defaults to 1.
+	- ```--maxedita```: Maximum number of edits between two sequences to count as match for adapters. Defaults to 1.
     - ```--indels```: Allow insertions and deletions, in addition to substitutions.
     - ```--minlen```: Minimum length of a read. Reads with a shorter length are removed. Defaults to 0.
     - ```--maxlen```: Maximum length of a read. Reads with a longer length are removed. Defaults to 2^31 (very big number).

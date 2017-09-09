@@ -38,6 +38,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--maxoffset```: The barcode, enzyme, and random matching can start at an offset position from 0 up to maxoffset (depends on which offset makes the barcode/enzyme match better). Default is 0.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
+	- ```--singlematch```: Only allow a single barcode match for a read. If there are multiple matches then the read is undetermined.
     - ```--checkreversed```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this when providing a sample file that also contains reversed barcodes or enzymes.
     - ```--cleardir```: Completely clears the output directory! Be very careful so that it doesn't delete anything important!
     - ```--savetemp```: Save the temporary .gz files that are generated after demultiplexing and before removing duplicates. By default these will be deleted after removing the duplicates and generating the final output files.

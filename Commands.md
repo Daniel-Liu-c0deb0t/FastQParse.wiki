@@ -41,6 +41,9 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
 	- ```--singlematch```: Only allow a single barcode match for a read. If there are multiple matches then the read is undetermined.
+	- ```--removeuntrimmed```: Remove reads that are not quality trimmed.
+	- ```--removenoadapter```: Remove reads that does not contain any adapters.
+	- ```--removenomerge```: Remove reads that are not merged.
     - ```--checkreversed```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this when providing a sample file that also contains reversed barcodes or enzymes.
     - ```--cleardir```: Completely clears the output directory! Be very careful so that it doesn't delete anything important!
     - ```--savetemp```: Save the temporary .gz files that are generated after demultiplexing and before removing duplicates. By default these will be deleted after removing the duplicates and generating the final output files.
@@ -75,6 +78,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 	- ```--maxeditm```: Maximum number of edits between two sequences to count as match for merging paired-end reads. Defaults to 1.
     - ```--altmerge```: Use an alternative algorithm for finding the best merge location (algorithm 2).
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
+	- ```--removenomerge```: Remove reads that are not merged.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads.
 
 - **```--filter``` or ```-f```: Combination of quality trim, remove adapters, and other features on one file.**
@@ -102,4 +106,6 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
+	- ```--removeuntrimmed```: Remove reads that are not quality trimmed.
+	- ```--removenoadapter```: Remove reads that does not contain any adapters.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads.

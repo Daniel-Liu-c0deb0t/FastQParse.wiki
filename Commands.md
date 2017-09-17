@@ -40,7 +40,8 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--qtrim``` or ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
     - ```--altqtrim```: Use an alternative algorithm for quality trimming (algorithm 2).
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
-    - ```--maxoffset```: The barcode, enzyme, and random matching can start at an offset position from 0 up to maxoffset (depends on which offset makes the barcode/enzyme match better). Default is 0.
+    - ```--maxoffsetb```: The barcode and enzyme matching can start at an offset position from 0 up to maxoffsetb (depends on which offset makes the barcode/enzyme match better). Default is 0.
+	- ```--maxoffseta```: The adapter matching can start at an offset position from 0 up to maxoffseta (depends on which offset makes the adapter match better). Default is 0.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
 	- ```--singlematch```: Only allow a single barcode match for a read. If there are multiple matches then the read is undetermined.
@@ -110,6 +111,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--other_trim_mode```: Use an alternative algorithm for quality trimming (algorithm 2).
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
+	- ```--maxoffseta```: The adapter matching can start at an offset position from 0 up to maxoffseta (depends on which offset makes the adapter match better). Default is 0.
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.
 	- ```--removeuntrimmed```: Remove reads that are not quality trimmed.
 	- ```--removenoadapter```: Remove reads that does not contain any adapters.

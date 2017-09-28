@@ -39,7 +39,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 	- ```--minoverlapb```: Minimum overlap at the ends of each read when matching for barcode. Defaults to 2^31 (very big number).
     - ```--qtrim``` or ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
     - ```--altqtrim```: Use an alternative algorithm for quality trimming (algorithm 2).
-    - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
+    - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1 if using algorithm 1 for trimming. Defaults to 2^31 (very big number) if using algorithm 2 for trimming.
     - ```--maxoffsetb```: The barcode and enzyme matching can start at an offset position from 0 up to maxoffsetb (depends on which offset makes the barcode/enzyme match better). Default is 0.
 	- ```--maxoffseta```: The adapter matching can start at an offset position from 0 up to maxoffseta (depends on which offset makes the adapter match better). Default is 0.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
@@ -108,8 +108,8 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--altadapter```: Use algorithm 2 to determine the adapter location.
     - ```--minoverlapa```: Minimum overlap at the ends of each read when removing adapters. Defaults to 2^31 (very big number).
     - ```--qtrim``` or ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
-    - ```--other_trim_mode```: Use an alternative algorithm for quality trimming (algorithm 2).
-    - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1.
+    - ```--altqtrim```: Use an alternative algorithm for quality trimming (algorithm 2).
+    - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1 if using algorithm 1 for trimming. Defaults to 2^31 (very big number) if using algorithm 2 for trimming.
     - ```--ntrim```: Trims 'N' at the ends of each read. Specify a percentage after to trim with that percentage. Otherwise, the default percentage of 0.5 (50%) will be used.
 	- ```--maxoffseta```: The adapter matching can start at an offset position from 0 up to maxoffseta (depends on which offset makes the adapter match better). Default is 0.
 	- ```--nowildcard```: Do not allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will match any other base pair.

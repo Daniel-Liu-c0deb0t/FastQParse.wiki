@@ -50,9 +50,9 @@ GBSX counts 'N' (undetermined bp) as a mismatch and removes reads that matches m
 #### Quality Trim Similar to Cutadapt (using filter command)
 ```
 java -jar FastQParse.jar -f -r /input/file.fastq -o /output/dir/ -q 20
---qtrimlen 10000 --altqtrim
+--altqtrim
 ```
-Quality trim using a threshold of 20. The 10000 is just a big number so that the quality trim length will cover the entire read if needed. Since there are two algorithms for quality trimming and the second one is similar to Cutadapt's quality trimming, ```--altqtrim``` needs to be specified.
+Quality trim using a threshold of 20. Since there are two algorithms for quality trimming and the second one is more similar to Cutadapt's quality trimming, ```--altqtrim``` needs to be specified.
 
 #### Sample File Example 1
 ```

@@ -1,4 +1,4 @@
-The program supports both Hamming distance (substitutions only) and Levenshtein distance (insertions, deletions, and substitutions, ```--indels```) for matching and searching. For both distance metrics, the weight of the operations is 1 edit.
+The program supports both Hamming distance (substitutions only) and Levenshtein distance (insertions, deletions, and substitutions, ```--indelsa``` or ```--indelsb```) for matching and searching. For both distance metrics, the weight of the operations is 1 edit.
 
 ### Matching:
 The [Wagner-Fischer](https://en.wikipedia.org/wiki/Wagner%E2%80%93Fischer_algorithm) dynamic programming algorithm is used to find the Levenshtein distance. The algorithm is modified to only use two rows when calculating the edit distance to save memory. For Hamming distance, a very simple algorithm to count the number of differences is used.

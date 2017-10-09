@@ -18,7 +18,8 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 	- ```--maxeditbp```: Percentage of number of edits between two sequences to count as match for barcodes/enzymes.
 	- ```--maxeditap```: Percentage of number of edits between two sequences to count as match for adapters.
 	- ```--maxeditmp```: Percentage of number of edits between two sequences to count as match for merging paired-end reads.
-    - ```--indels```: Allow insertions and deletions, in addition to substitutions.
+    - ```--indelsb```: Allow insertions and deletions, in addition to substitutions, for barcode/enzyme matching.
+	- ```--indelsa```: Allow insertions and deletions, in addition to substitutions, for adapter matching.
     - ```--keepfirst``` or ```-k```: Keep the first encountered read when there are duplicates.
     - ```--keepbest``` or ```-K```: Keep the read with best quality score when there are duplicates.
     - ```--savedup```: Save removed duplicates as gzipped files.
@@ -99,7 +100,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--altqfilter```: Use algorithm 2 when removing reads with lower quality.
 	- ```--maxedita```: Maximum number of edits between two sequences to count as match for adapters. Defaults to 1.
 	- ```--maxeditap```: Percentage of number of edits between two sequences to count as match for adapters.
-    - ```--indels```: Allow insertions and deletions, in addition to substitutions.
+    - ```--indelsa```: Allow insertions and deletions, in addition to substitutions, for adapter matching.
     - ```--minlen```: Minimum length of a read. Reads with a shorter length are removed. Defaults to 0.
     - ```--maxlen```: Maximum length of a read. Reads with a longer length are removed. Defaults to 2^31 (very big number).
     - ```--non```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.

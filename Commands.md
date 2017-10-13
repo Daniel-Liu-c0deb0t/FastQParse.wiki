@@ -23,11 +23,11 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```--umi```: Specify a number after to use that number as the UMI sequence length. By default the length is 12 bp.
     - ```-kB```: Keep barcode and random (1st gen UMI) sequences after demultiplexing. By default they are removed.
     - ```-kE```: Keep enzyme sequences after demultiplexing. By default they are removed.
-    - ```--qfilter```: Threshold for removing sequences with lower quality. By default uses algorithm 1.
+    - ```-Q```: Threshold for removing sequences with lower quality. By default uses algorithm 1.
     - ```--altqfilter```: Use algorithm 2 when removing reads with lower quality.
     - ```--min```: Minimum length of a read. Reads with a shorter length are removed. Defaults to 0.
     - ```--max```: Maximum length of a read. Reads with a longer length are removed. Defaults to 2^31 (very big number).
-    - ```--nfilter```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.
+    - ```-N```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.
     - ```-a```: Specify any number of adapters and they will all be treated as 5' adapters for forwards reads. Add a '^' before a sequence to signify that it is anchored to the 5' end.
     - ```-A```: Specify any number of adapters and they will all be treated as 3' adapters for forwards reads. Add a '$' after a sequence to signify that it is anchored to the 3' end.
     - ```-z```: Specify any number of adapters and they will all be treated as 3' adapters for reversed reads. Add a '^' before a sequence to signify that it is anchored to the 3' end.
@@ -92,13 +92,13 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```-o```: Output directory. Defaults to the directory of the input file.
     - ```-gz```: Gzip the output file.
     - ```-O```: Overwrite the input file.
-    - ```--qfilter```: Threshold for removing sequences with lower quality. By default uses algorithm 1.
+    - ```-Q```: Threshold for removing sequences with lower quality. By default uses algorithm 1.
     - ```--altqfilter```: Use algorithm 2 when removing reads with lower quality.
 	- ```-eA```: Maximum number of edits between two sequences to count as match for adapters. Defaults to 1. Specify a percentage to use a percentage to calculate the allowable number of edits.
     - ```-iA```: Allow insertions and deletions, in addition to substitutions, for adapter matching.
     - ```--min```: Minimum length of a read. Reads with a shorter length are removed. Defaults to 0.
     - ```--max```: Maximum length of a read. Reads with a longer length are removed. Defaults to 2^31 (very big number).
-    - ```--nfilter```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.
+    - ```-N```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.
     - ```-a```: Specify any number of adapters and they will all be treated as 5' adapters for forwards reads. Add a '^' before a sequence to signify that it is anchored to the 5' end.
     - ```-A```: Specify any number of adapters and they will all be treated as 3' adapters for forwards reads. Add a '$' after a sequence to signify that it is anchored to the 3' end.
     - ```--altadapter```: Use algorithm 2 to determine the adapter location.

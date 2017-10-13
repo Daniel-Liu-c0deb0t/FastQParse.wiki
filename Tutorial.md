@@ -22,7 +22,7 @@ java -jar FastQParse.jar -d -r /input/file1.fastq /input/file2.fastq -o /output/
 #### Filter Low Quality Reads, Trim 'N', Quality Trim, Remove Adapters, Demultiplex Paired-Ends, and Output .gz Files
 ```
 java -jar FastQParse.jar -d -r /input/file1.fastq.gz /input/file2.fastq.gz -o /output/dir/
--s /sample/file.txt -gz --qfilter 20 -n -q 10 -a ATCG -z GTCA
+-s /sample/file.txt -gz -Q 20 -n -q 10 -a ATCG -z GTCA
 ```
 The quality filter by average quality score threshold will be 20. 'N' will be trimmed with a default threshold of 50% (to specify a custom threshold, add a percentage as a decimal after). The 3' end of forwards reads and the 5' end of reversed reads will be trimmed by a quality score threshold of 10. The 5' adapter to remove for forwards reads is 'ATCG', and the 3' adapter to remove for reversed reads is 'GTCA'.
 

@@ -10,7 +10,7 @@
 - [Saving Memory When Storing DNA](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Saving-Memory-When-Storing-DNA)
 
 ### Order of Operations:
-1. Remove reads with 'N' or with a large percent of it being 'N' (```--nfilter```).
+1. Remove reads with 'N' or with a large percent of it being 'N' (```-N```).
 2. Match and keep or remove barcode and enzyme (```-kB``` and ```-kE```).
 3. Trim 'N' (```-n```).
 4. Quality trim (```-q```).

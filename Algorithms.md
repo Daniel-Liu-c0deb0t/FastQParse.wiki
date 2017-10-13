@@ -11,15 +11,16 @@
 
 ### Order of Operations:
 1. Remove reads with 'N' or with a large percent of it being 'N' (```-N```).
-2. Match and keep or remove barcode and enzyme (```-kB``` and ```-kE```).
-3. Trim 'N' (```-n```).
-4. Quality trim (```-q```).
-5. Remove adapters (```-a``` and ```-A``` and ```-z``` and ```-Z```).
-6. Merge paired-ends (```-m```).
-7. Remove reads with length less than or greater than thresholds (```--min``` and ```--max```).
-8. Output!
-9. Read each output file and deduplicate each file's reads (```-dF``` and ```-dB```).
-10. Output again!
+2. Remove reads with lower overall quality (```-Q```).
+3. Match and keep or remove barcode and enzyme (```-kB``` and ```-kE```).
+4. Trim 'N' (```-n```).
+5. Quality trim (```-q```).
+6. Remove adapters (```-a``` and ```-A``` and ```-z``` and ```-Z```).
+7. Merge paired-ends (```-m```).
+8. Remove reads with length less than or greater than thresholds (```--min``` and ```--max```).
+9. Output!
+10. Read each output file and deduplicate each file's reads (```-dF``` and ```-dB```).
+11. Output again!
 
 ### Other Implementation Details:
-- Greatly increased buffer size for less input/output operations at the cost of memory.
+- Greatly increased buffer size for less input/output operations at the cost of more memory usage.

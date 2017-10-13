@@ -1,4 +1,4 @@
-To trim 'N' that appear at the start of the read, the program goes through all substrings that start from one end of the read to the other end. The substring with the largest percentage of 'N' that is also greater than the minimum threshold specified by ```--ntrim``` will be substring to trim off. There are a few problems with this idea, but they are all fixed in the programs (continue reading to see how they are fixed).
+To trim 'N' that appear at the start of the read, the program goes through all substrings that start from one end of the read to the other end. The substring with the largest percentage of 'N' that is also greater than the minimum threshold specified by ```-n``` will be substring to trim off. There are a few problems with this idea, but they are all fixed in the programs (continue reading to see how they are fixed).
 
 #### Problems/Solutions/Observations:
 1. The substring to be trimmed will always end with an 'N' (or be empty and nothing will be trimmed). This is because if it ends with another bp, then the substring cannot have the greatest percentage. The substring that ended earlier, at the last 'N', will always be better.

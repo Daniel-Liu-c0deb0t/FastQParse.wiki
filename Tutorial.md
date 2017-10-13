@@ -22,28 +22,28 @@ java -jar FastQParse.jar -d -r /input/file1.fastq /input/file2.fastq -o /output/
 #### Filter Low Quality Reads, Trim 'N', Quality Trim, Remove Adapters, Demultiplex Paired-Ends, and Output .gz Files
 ```
 java -jar FastQParse.jar -d -r /input/file1.fastq.gz /input/file2.fastq.gz -o /output/dir/
--s /sample/file.txt -gz --qfilter 20 --ntrim -q 10 -a ATCG -z GTCA
+-s /sample/file.txt -gz --qfilter 20 -n -q 10 -a ATCG -z GTCA
 ```
 The quality filter by average quality score threshold will be 20. 'N' will be trimmed with a default threshold of 50% (to specify a custom threshold, add a percentage as a decimal after). The 3' end of forwards reads and the 5' end of reversed reads will be trimmed by a quality score threshold of 10. The 5' adapter to remove for forwards reads is 'ATCG', and the 3' adapter to remove for reversed reads is 'GTCA'.
 
 #### Demultiplex and Dedup UMI (keep best quality read in case of duplicate)
 ```
 java -jar FastQParse.jar -d -r /input/file.fastq -i /index/file.fastq -o /output/dir/
--s /sample/file.txt -K
+-s /sample/file.txt -dB
 ```
 The random UMI length will be 12 by default.
 
 #### Demultiplex Similar to FASTX-Toolkit (without semi-global alignment)
 ```
 java -jar FastQParse.jar -d -r /input/file.fastq -o /output/dir/
--s /sample/file.txt --nowildcard
+-s /sample/file.txt
 ```
 Make sure that the sample file contains 'NA' for the enzyme name to not match for enzymes. FASTX-Toolkit counts 'N' (undetermined bp) as a mismatch, and its semi-global alignment is different from FastQParse's.
 
 #### Demultiplex Similar to GBSX (without adapter trimming)
 ```
 java -jar FastQParse.jar -d -r /input/file.fastq -o /output/dir/
--s /sample/file.txt --nowildcard --singlematch
+-s /sample/file.txt -S
 ```
 GBSX counts 'N' (undetermined bp) as a mismatch and removes reads that matches more than one barcodes. GBSX has a built in adapter trimming feature that needs to be disabled before comparing with FastQParse using the commands above.
 

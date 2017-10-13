@@ -1,4 +1,4 @@
-Deduplicating basically just removes reads with duplicate random UMI in the index files. Deduplicating paired-ends files will remove the forwards and reversed reads if the forwards index file's UMI is a duplicate. The first read out of all the duplicates can be kept (```--keepfirst```), or the best quality read out of all the duplicates can be kept (```--keepbest```).
+Deduplicating basically just removes reads with duplicate random UMI in the index files. Deduplicating paired-ends files will remove the forwards and reversed reads if the forwards index file's UMI is a duplicate. The first read out of all the duplicates can be kept (```-dF```), or the best quality read out of all the duplicates can be kept (```-dB```).
 
 ### Keeping First Read Out of Duplicate Reads:
 Save each UMI sequence in a HashSet, and any read that comes after that has the same UMI sequence (can be found very fast using the HashSet) will be removed.

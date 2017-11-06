@@ -24,7 +24,7 @@ java -jar FastQParse.jar -d -r /input/file1.fastq /input/file2.fastq -o /output/
 java -jar FastQParse.jar -d -r /input/file1.fastq.gz /input/file2.fastq.gz -o /output/dir/
 -s /sample/file.txt -gz -Q 20 -n -q 10 -a ATCG -z GTCA
 ```
-The quality filter by average quality score threshold will be 20. 'N' will be trimmed with a default threshold of 50% (to specify a custom threshold, add a percentage as a decimal after). The 3' end of forwards reads and the 5' end of reversed reads will be trimmed by a quality score threshold of 10. The 5' adapter to remove for forwards reads is 'ATCG', and the 3' adapter to remove for reversed reads is 'GTCA'.
+The quality filter by average quality score threshold will be 20. 'N' will be trimmed with a default threshold of 50% (to specify a custom threshold, add a percentage as a decimal after). The 5' end of forwards reads and the 3' end of reversed reads will be trimmed by a quality score threshold of 10. The 5' adapter to remove for forwards reads is 'ATCG', and the 3' adapter to remove for reversed reads is 'GTCA'.
 
 #### Demultiplex and Dedup UMI (keep best quality read in case of duplicate)
 ```
@@ -47,12 +47,18 @@ java -jar FastQParse.jar -d -r /input/file.fastq -o /output/dir/
 ```
 GBSX counts 'N' (undetermined bp) as a mismatch and removes reads that matches more than one barcodes. GBSX has a built in adapter trimming feature that needs to be disabled before comparing with FastQParse using the commands above.
 
-#### Quality Trim Similar to Cutadapt (using filter command)
+#### Quality Trim (Similar to Cutadapt, using filter command)
 ```
 java -jar FastQParse.jar -f -r /input/file.fastq -o /output/dir/ -q 20
 --altqtrim
 ```
 Quality trim using a threshold of 20. Since there are two algorithms for quality trimming and the second one is more similar to Cutadapt's quality trimming, ```--altqtrim``` needs to be specified.
+
+#### Cut 3' Adapters (Similar to Cutadapt, using filter command)
+```
+java -jar FastQParse.jar -f -r /input/file.fastq -o /output/dir/ -A ATCG
+```
+Cut adapters from the 3' end of each read, with 'ATCG' being the adapter sequence.
 
 #### Sample File Example 1
 ```

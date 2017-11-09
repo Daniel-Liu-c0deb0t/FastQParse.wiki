@@ -46,7 +46,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 	- ```-nQ```: Remove reads that are not quality trimmed.
 	- ```-nA```: Remove reads that does not contain any adapters.
 	- ```-nM```: Remove reads that are not merged.
-    - ```--rev```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this when providing a sample file that also contains reversed barcodes or enzymes.
+    - ```-R```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this when providing a sample file that also contains reversed barcodes or enzymes.
     - ```--cleardir```: Completely clears the output directory! Be very careful so that it doesn't delete anything important!
     - ```--savetemp```: Save the temporary .gz files that are generated after demultiplexing and before removing duplicates. By default these will be deleted after removing the duplicates and generating the final output files.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads.

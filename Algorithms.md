@@ -9,7 +9,7 @@
 - [Deduplicate (UMI)](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Deduplicate-UMI)
 - [Saving Memory When Storing DNA](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Saving-Memory-When-Storing-DNA)
 
-### Order of Operations:
+### Order of Operations for Demultiplex:
 1. Remove reads with 'N' or with a large percent of it being 'N' (```-N```).
 2. Remove reads with lower overall quality (```-Q```).
 3. Match and keep or remove barcode and enzyme (```-kB``` and ```-kE```).
@@ -24,3 +24,5 @@
 
 ### Other Implementation Details:
 - Greatly increased buffer size for less input/output operations at the cost of more memory usage.
+- Demultiplexing, merging paired-ends, deduplicating, and other filtering algorithms can be ran seperately.
+- Demultiplexing, merging paired-ends, and other filtering algorithms can be multi-threaded (parallel processing of reads) by using the ```-p``` command.

@@ -13,15 +13,21 @@ The algorithm for calculating Levenshtein distance is similar to [Cutadapt's](ht
 ### Probability Based:
 Probability based searching uses Bayes' Theorem to whether a location is a match. The location that is a match and has the highest match probability is the resulting match location. For every single location, two models are used. One assumes that there is a match, and the other assumes that the match is created by random chance. The higher probability of these two is whether the location is or is not a match.
 The two (general) formulas are here:
+
 P(contains|match) = P(match|contains) * P(contains) / P(match)
+
 Probability of having an adapter given that the base pairs match
 
 P(not contains|random) = P(random|not contains) * (1 - P(contains)) / P(match)
+
 Probability of not having an adapter given that the base pairs are random
 
 P(contains) is the variable prior probability (estimate percentage of reads that has a match location)
+
 P(match) is the sum of random and matching probability
+
 P(match|contains) is probability of each base pair matching (seems like a match and actually is a match)
+
 P(random|not contains) is probability of all random base pairs (seems like a match but actually is not)
 
 The matching for merging paired end reads is similar, except there are more probabilities involved.

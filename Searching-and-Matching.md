@@ -23,3 +23,7 @@ P(contains) is the variable prior probability (estimate percentage of reads that
 P(match) is the sum of random and matching probability
 P(match|contains) is probability of each base pair matching (seems like a match and actually is a match)
 P(random|not contains) is probability of all random base pairs (seems like a match but actually is not)
+
+The matching for merging paired end reads is similar, except there are more probabilities involved.
+
+This is similar to [Scythe's](https://github.com/ucdavis-bioinformatics/scythe) probability based 3' adapter trimming algorithm.

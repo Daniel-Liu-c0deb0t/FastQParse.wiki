@@ -20,8 +20,8 @@ Bp to be merged are marked with '*'.
           ----------  <- Reversed read
 ```
 
-### Algorithm 1:
+### Edit Based:
 Goes through all of the possible merge positions and finds the position with the maximum number of matches, and if there are many, find the position with the minimum edit distance, and if there are still many, use the first position found.
 
-### Algorithm 2 ```--altmerge```:
-Goes through all of the possible merge positions, but calculate the position with the maximum score. The score is calculated in a way similar to how PEAR does it, but assumes that 'N' always increases the score by 0.5, and the percentage of 'A', 'T', 'C', and 'G' are equivalent.
+### Probability Based ```-pM```:
+Finds the merge location that has the highest probability of matching and merges at that location. This algorithm also allows semi-global alignment.

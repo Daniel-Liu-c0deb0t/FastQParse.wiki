@@ -1,6 +1,6 @@
 Trims low quality bp from both ends of each read.
 
-### Algorithm 1:
+### Local Average:
 Start from an end and average nearby lower quality bp with the current bp to reduce the current bp quality. If the reduced quality is less than the quality threshold, then we trim this bp and check the next bp. Otherwise, trimming is completed.
 
 Ex.
@@ -17,7 +17,7 @@ Final quality scores: 20, 6, 30
 
 To trim both ends, this algorithm will be ran twice, once for each end.
 
-### Algorithm 2 ```--altqtrim```:
+### Sum ```--altqtrim```:
 This algorithm is similar to [Cutadapt's quality trim algorithm](http://cutadapt.readthedocs.io/en/stable/guide.html#quality-trimming-algorithm), but it supports variable length search area (```--qtrimlen```). The idea is to sum quality scores minus the threshold nearby to the current bp starting from an end and going towards the center, and keep trimming bases until the sum is greater than or equal to 0.
 
 Ex.

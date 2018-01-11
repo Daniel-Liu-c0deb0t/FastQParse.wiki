@@ -11,7 +11,7 @@ To handle semi-global alignment, both the last row and the last column of the dy
 The algorithm for calculating Levenshtein distance is similar to [Cutadapt's](http://cutadapt.readthedocs.io/en/stable/) matching algorithm, as similar ideas were used.
 
 ### Probability Based:
-Probability based searching uses Bayes' Theorem to whether a location is a match. The location that is a match and has the highest match probability is the resulting match location. For every single location, two models are used. One assumes that there is a match, and the other assumes that the match is created by random chance. The higher probability of these two is whether the location is or is not a match.
+Probability based searching uses Bayes' Theorem to determine whether a location is a match. The location that is a match and has the highest match probability is the resulting match location. For every single location, two models are used. One assumes that there is a match, and the other assumes that the match is created by random chance. The higher probability of these two is whether the location is or is not a match.
 The two (general) formulas are here:
 
 P(contains|match) = P(match|contains) * P(contains) / P(match)

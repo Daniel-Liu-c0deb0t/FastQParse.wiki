@@ -2,7 +2,7 @@ Merge paired-ends reads according to their quality. Bp that are equal should inc
 
 Ex.
 
-Bp to be merged are marked with '*'.
+Base pairs to be merged are marked with '*'.
 ```
 ---*****--  <- Forwards read
    *****    <- Reversed read

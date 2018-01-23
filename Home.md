@@ -1,7 +1,7 @@
 **FastQParse**, a Java toolkit for processing DNA reads for the GBS (Genotyping by Sequencing) pipeline.
 
 ### Description:
-FastQParse handles the initial processing for the GBS pipeline. The processed reads can then be analyzed. FastQParse can integrate the many steps in the preprocessing into one single command and support fastq files with UMI. This simplifies the initial processing steps, while providing all of the needed functions. 
+FastQParse handles the initial processing of sequenced DNA for the GBS pipeline, which is necessary for base calling, alignment, and downstream analysis. FastQParse integrates many steps in needed when preprocessing into one single command. Single end, paired end, and UMI fastq files are all supported. Different matching algorithms are implemented to maximize the flexibility of the toolkit.
 
 ### Features:
 - Demultiplex single or paired-end reads (two matching algorithms)
@@ -15,9 +15,10 @@ FastQParse handles the initial processing for the GBS pipeline. The processed re
 - Remove reads with low average quality or high expected error rate
 - Comprehensive stats when demultiplexing (.stats file)
 - Dump removed reads to other files
-- Do most of the above in one step (automatically "chains" demultiplex, quality trim, remove adapters, merge paired ends, etc. together)
-- Or use quality trim, remove adapters, merge paired ends, and deduplicate as "standalone" features (ex. only remove adapters in one file)
+- Do most of the above in one step (can run demultiplexing, quality trimming, adapters trimming, merging paired ends, etc. together)
+- Or use quality trim, remove adapters, merge paired ends, and deduplicate as standalone features (ex. only remove adapters in one file)
 - Parallel processing using multi-threading
+- Efficient and flexible matching using bit-parallel algorithms and probability based matching
 - And more...
 
 ### License:

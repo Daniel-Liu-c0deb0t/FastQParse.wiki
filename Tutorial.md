@@ -5,7 +5,7 @@ java -jar FastQParse.jar
 And then add [commands](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Commands) right after, each separated by a single space.
 
 ### Recipes:
-These are common use cases.
+These are sample use cases.
 
 #### Demultiplex and Output .gz Files
 ```
@@ -26,7 +26,7 @@ java -jar FastQParse.jar -d -r /input/file1.fastq.gz /input/file2.fastq.gz -o /o
 ```
 The quality filter by average quality score threshold will be 20. 'N' will be trimmed with a default threshold of 50% (to specify a custom threshold, add a percentage as a decimal after). The 5' end of forwards reads and the 3' end of reversed reads will be trimmed by a quality score threshold of 10. The 5' adapter to remove for forwards reads is 'ATCG', and the 3' adapter to remove for reversed reads is 'GTCA'.
 
-#### Demultiplex and Deduplicate UMI (keep best quality read in case of duplicate)
+#### Demultiplex and Deduplicate UMI (keep highest quality read in case of duplicate)
 ```
 java -jar FastQParse.jar -d -r /input/file.fastq -i /index/file.fastq -o /output/dir/
 -s /sample/file.txt -dB
@@ -80,7 +80,7 @@ SampleName1  ATCG      PstI  PstI  GTCA
 SampleName2  GTCA      PstI  PstI  ATCG
 SampleName3  ATCGATCG  PstI  PstI  GTCAGTCA
 ```
-Column names, from left to right: sample name, forwards read barcode, forwards read enzyme name, reversed read enzyme name, reversed read barcode. To actually make the program match reversed enzymes and barcodes, specify ```--checkreversed``` as one of the commands.
+Column names, from left to right: sample name, forwards read barcode, forwards read enzyme name, reversed read enzyme name, reversed read barcode. To actually make the program match reversed enzymes and barcodes, specify ```-R``` as one of the commands.
 
 ### Other Information:
 - Removed reads will be put into the undetermined file when demultiplexing. The only exception to this is deduplicated reads. They are deleted unless ```--savedup``` is specified.

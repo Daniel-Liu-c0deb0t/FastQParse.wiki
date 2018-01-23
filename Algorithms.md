@@ -2,7 +2,7 @@
 - [Quality Trim](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Quality-Trim)
 - [Quality Filter](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Quality-Filter)
 - [Trim 'N'](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Trim-'N')
-- [Remove Adapters](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Remove-Adapters)
+- [Removing Adapters](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Remove-Adapters)
 - [Merge Paired-Ends](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Merge-Paired-Ends)
 - [Match Barcode and Enzyme](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Match-Barcode-and-Enzyme)
 - [Searching and Matching](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Searching-and-Matching)

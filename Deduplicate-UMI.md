@@ -6,6 +6,8 @@ Save each UMI sequence in a HashSet, and any read that comes after that has the 
 ### Keeping the Highest ("Best") Quality Read Out of Duplicate Reads:
 Save each UMI sequence along with all of the read information (actual sequence data, rest of the index sequence, the descriptions, the qualities) in a HashMap. If there is a duplicate, compare the qualities, and the better quality UMI sequence and its read information is kept. After processing the whole file, the HashMap will contain the best quality unique UMI reads.
 
+A HashSet or HashMap basically assigns a number (hash) to each key (in this case, string of characters) that is saved in them. It is part of Java's standard library.
+
 ### Things to Note:
 - The sequence data is stored as bits when they are saved in the HashSet and HashMap to save memory. More information about storing DNA [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Saving-Memory-When-Storing-DNA).
 - Quality scores are stored as an array of bytes instead of in a String because quality scores are small numbers.

@@ -35,8 +35,9 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```-A```: Specify any number of adapters and they will all be treated as 3' adapters for forwards reads. Add a '$' after a sequence to signify that it is anchored to the 3' end.
     - ```-z```: Specify any number of adapters and they will all be treated as 3' adapters for reversed reads. Add a '^' before a sequence to signify that it is anchored to the 3' end.
     - ```-Z```: Specify any number of adapters and they will all be treated as 5' adapters for reversed reads. Add a '$' after a sequence to signify that it is anchored to the 5' end.
-    - ```-oA```: Minimum overlap at the ends of each read when removing adapters. Defaults to 2^31 (very big number).
-	- ```-oB```: Minimum overlap at the ends of each read when matching for barcode. Defaults to 2^31 (very big number).
+    - ```-oA```: Minimum overlap at the ends of each read when removing adapters. Defaults to 3.
+    - ```-oB```: Minimum overlap at the ends of each read when matching for a barcode. Defaults to 2^31 (very big number).
+    - ```-oM```: Minimum overlap at the ends of each read when matching for a merge location. Defaults to 3.
     - ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
     - ```--altqtrim```: Use an alternative algorithm for quality trimming (algorithm 2). This alternative algorithm is similar to Cutadapt's trimming algorithm.
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1 if using algorithm 1 for trimming. Defaults to 2^31 (very big number) if using algorithm 2 for trimming.
@@ -80,10 +81,11 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```-p```: Allow reads to be processed in parallel (using multiple threads). Specifying a number after the command will set the batch size to that number. Otherwise, the batch size is 2048. Make sure multiple cores are available so the threads can take full advantage of each core.
     - ```-o```: Output directory. Defaults to the directory of the first input file.
     - ```-gz```: Gzip the output file.
-	- ```-eM```: Maximum number of edits between two sequences to count as match for merging paired-end reads. Defaults to 1. Specify a percentage to use a percentage to calculate the allowable number of edits.
-	- ```-pM```: Use probability based matching when merging paired end reads. Using this will turn off regular, edit based matching. Specifying a percentage after will change the prior probability to that value. Otherwise, the default probability of 50% is used. This probability is essentially the estimated chance that an overlap would appear in the read, so it can be merged.
-	- ```-w```: Allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will not match any other base pair.
-	- ```-nM```: Remove reads that are not merged.
+    - ```-eM```: Maximum number of edits between two sequences to count as match for merging paired-end reads. Defaults to 1. Specify a percentage to use a percentage to calculate the allowable number of edits.
+    - ```-oM```: Minimum overlap at the ends of each read when matching for a merge location. Defaults to 3.
+    - ```-pM```: Use probability based matching when merging paired end reads. Using this will turn off regular, edit based matching. Specifying a percentage after will change the prior probability to that value. Otherwise, the default probability of 50% is used. This probability is essentially the estimated chance that an overlap would appear in the read, so it can be merged.
+    - ```-w```: Allow undetermined ('N') base pairs to match any other base pairs. If this command is not specified, then 'N' will not match any other base pair.
+    - ```-nM```: Remove reads that are not merged.
     - ```--printprocessed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads. If reads are to be processed in parallel, then nothing will be printed.
 
 - **```--filter``` or ```-f```: Combination of quality trim, remove adapters, and other features on one file.**
@@ -106,7 +108,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
     - ```-N```: Remove reads that contains 'N'. Specify a decimal percentage after to remove reads that contain at least that percentage of 'N'. If no percentage is specified then the read will be removed if it contains at least one 'N'.
     - ```-a```: Specify any number of adapters and they will all be treated as 5' adapters for forwards reads. Add a '^' before a sequence to signify that it is anchored to the 5' end.
     - ```-A```: Specify any number of adapters and they will all be treated as 3' adapters for forwards reads. Add a '$' after a sequence to signify that it is anchored to the 3' end.
-    - ```-oA```: Minimum overlap at the ends of each read when removing adapters. Defaults to 2^31 (very big number).
+    - ```-oA```: Minimum overlap at the ends of each read when removing adapters. Defaults to 3.
     - ```-q```: Threshold for quality trim. Specify one number to trim the 3' end, and two numbers to trim 5' and 3' ends respectively. Default is no trimming (both numbers equal 0). Uses algorithm 1 by default.
     - ```--altqtrim```: Use an alternative algorithm for quality trimming (algorithm 2). This alternative algorithm is similar to Cutadapt's trimming algorithm.
     - ```--qtrimlen```: Length of quality trim's search area. Defaults to 1 if using algorithm 1 for trimming. Defaults to 2^31 (very big number) if using algorithm 2 for trimming.

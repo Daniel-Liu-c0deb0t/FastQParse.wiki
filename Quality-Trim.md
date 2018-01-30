@@ -7,7 +7,7 @@ Ex.
 
 Quality scores: 1, 10, 8, 5, 20, 6, 30
 
-Trim from left end with threshold of 10 and radius (```--qtrimlen```) of 1.
+Trim from left end with threshold of 10 and radius (```--quality-trim-length```) of 1.
 1. For 1: No change during average, and it is trimmed because it is less than the threshold.
 2. For 10: Reduced during average (to 1 + 10 + 8 = 19, 19 / 3 < 10), and it is trimmed.
 3. For 8: Reduced during average (to 8 + 5 = 13, 13 / 2 < 10), and it is trimmed.
@@ -17,14 +17,14 @@ Final quality scores: 20, 6, 30
 
 To trim both ends, this algorithm will be ran twice, once for each end.
 
-### Sum ```--altqtrim```:
-This algorithm is similar to [Cutadapt's quality trim algorithm](http://cutadapt.readthedocs.io/en/stable/guide.html#quality-trimming-algorithm), but it supports variable length search area (```--qtrimlen```). The idea is to sum quality scores minus the threshold nearby to the current bp starting from an end and going towards the center, and keep trimming bases until the sum is greater than or equal to 0.
+### Sum ```--alt-quality-trim```:
+This algorithm is similar to [Cutadapt's quality trim algorithm](http://cutadapt.readthedocs.io/en/stable/guide.html#quality-trimming-algorithm), but it supports variable length search area (```--quality-trim-length```). The idea is to sum quality scores minus the threshold nearby to the current bp starting from an end and going towards the center, and keep trimming bases until the sum is greater than or equal to 0.
 
 Ex.
 
 Quality scores: 1, 10, 8, 5, 20, 6, 30
 
-Trim from left end with threshold of 10 and length (```--qtrimlen```) of 3.
+Trim from left end with threshold of 10 and length (```--quality-trim-length```) of 3.
 1. For 1: Sum is 1 - 10 = -9, it is trimmed.
 2. For 10: Sum is 1 - 10 + 10 - 10 = -9, it is trimmed.
 3. For 8: Sum is 1 - 10 + 10 - 10 + 8 - 10 = -11, it is trimmed.

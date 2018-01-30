@@ -15,8 +15,8 @@ FastQParse handles the initial processing of sequenced DNA for the GBS pipeline,
 - Remove reads with low average quality or high expected error rate
 - Comprehensive stats when demultiplexing (.stats file)
 - Dump removed reads to other files
-- Do most of the above in one step (can run demultiplexing, quality trimming, adapters trimming, merging paired ends, etc. together)
-- Or use quality trim, remove adapters, merge paired ends, and deduplicate as standalone features (ex. only remove adapters in one file)
+- Do all of the above in one command (can run demultiplexing, quality trimming, adapters trimming, merging paired ends, etc. together)
+- Or use quality trim, remove adapters, merge paired ends, deduplicate, etc. as standalone features (ex. only remove adapters in one file)
 - Parallel processing using multi-threading
 - Efficient and flexible matching using bit-parallel algorithms and probability based matching
 - And more...

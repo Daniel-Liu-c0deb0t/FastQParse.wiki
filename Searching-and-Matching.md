@@ -1,4 +1,4 @@
-The program supports Hamming distance (substitutions only), Levenshtein distance (insertions, deletions, and substitutions, ```-iA``` or ```-iB```), and probability (Bayesian) for searching. For both of the distance metrics, the weight of each operation is 1 edit.
+The program supports Hamming distance (substitutions only), Levenshtein distance (insertions, deletions, and substitutions, ```-lA``` or ```-lB```), and probability (Bayesian) for searching. For both of the distance metrics, the weight of each operation is 1 edit.
 Searching, or matching, is attempting to find the pattern string within a text string. The search can be "fuzzy," meaning that there can be differences (also known as errors or edits) between the pattern and the actual text.
 
 ### Edit Based:

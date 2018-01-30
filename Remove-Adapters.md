@@ -21,7 +21,7 @@ Ex.
 ```
 
 ### Edit Based:
-This algorithm searches for the best match location, and if there are many, use the longest match found. Then it will remove the adapter and any bp from the adapter location to the 5' or 3' ends (depends on which end is specified in the command). For adapters for the 3' end, matching is handled with the reverse of the read and adapter. Then the index is reversed and the adapter is removed along with everything between it and the 3' end. The sequence to be searched is padded with 'N' to allow the adapter to hang off the ends (semi-global alignment).
+This algorithm searches for the best match location, and if there are many, use the longest match found. Then it will remove the adapter and any bp from the adapter location to the 5' or 3' ends (depends on which end is specified in the command). For adapters for the 3' end, matching is handled with the reverse of the read and adapter. Then the index is reversed and the adapter is removed along with everything between it and the 3' end. The sequence to be searched is padded with special characters that matches any base pair to allow the adapter to hang off the ends (semi-global alignment).
 
 ### Probability Based:
-Finds the location that has the highest probability of matching. Semi-global alignment is supported by this algorithm.
+Finds the location that has the highest probability of matching using Bayes' Theorem. Semi-global alignment is supported by this algorithm.

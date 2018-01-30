@@ -1,10 +1,10 @@
 Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) for information about the algorithms.
 
 ### *Required commands:*
- - ```-r```: Input .fastq file. Specify 2 files separated by a space for paired-end demultiplex. 1st file will be considered as forwards and 2nd file will be considered as reversed. If the input files end with .gz or .gzip, they will be automatically treated as gzipped files.
+ - ```-r```: Input .fastq file. Specify 2 files separated by a space for paired-end processing. 1st file will be considered as forwards and 2nd file will be considered as reversed. If the input files end with .gz or .gzip, they will be automatically treated as gzipped files.
 
 ### *Optional commands:*
- - ```-s```: Sample .txt file containing barcode, enzyme, and sample information. First column is sample name, second column is forwards barcode, third column is enzyme name, fourth column is reversed enzyme (optional), and fifth column is reversed barcode (optional). Separate the columns by space. Be sure to use ```-R``` to check for barcodes or enzymes in reversed reads (if applicable).
+ - ```-s```: Sample .txt file containing barcode, enzyme, and sample information. First column is sample name, second column is forwards barcode, third column is enzyme name, fourth column is reversed enzyme (optional), and fifth column is reversed barcode (optional). Separate the columns by space. Be sure to use ```-R``` to check for barcodes or enzymes in reversed reads (if applicable). When this command is specified, demultiplexing is automatically turned on.
 
  - ```-E```: Specify enzymes names with their sequences right after each name to add those enzymes to the collection of available enzymes (you need to do this every time you run the program!). In the sample file, the enzyme names that are specified through this command can be used.
 
@@ -16,7 +16,7 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 
  - ```-gz```: Gzip the output files.
 
- - ```-m```: Merge paired-ends reads according to their quality score after demultiplexing. By default uses algorithm 1 for finding the best merge location.
+ - ```-m```: Merge paired-ends reads according to their quality score. By default uses algorithm 1 for finding the best merge location.
 
  - ```-eB```: Maximum number of edits between two sequences to count as match for barcodes/enzymes. Defaults to 1. Specify a percentage to use a percentage to calculate the allowable number of edits.
 
@@ -94,9 +94,9 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 
  - ```-R```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this command when providing a sample file that also contains reversed barcodes or enzymes.
 
- - ```--clear-dir```: Completely clears the output directory before running demultiplex! Be very careful so that it doesn't delete anything important!
+ - ```--clear-dir```: Completely clears the output directory before processing! Be very careful so that it doesn't delete anything important!
 
- - ```--save-temp```: Save the temporary .gz files that are generated after demultiplexing and before removing duplicates. By default these will be deleted after removing the duplicates and generating the final output files.
+ - ```--save-temp```: Save the temporary .gz files that are generated after processing and before removing duplicates. By default these will be deleted after removing the duplicates and generating the final output files.
 
  - ```--print-processed```: Interval to print the number of reads processed. Will also print the elapsed time since the start of the currently running process and the current memory usage. Default interval is every 80,000,000 reads. If reads are to be processed in parallel, then nothing will be printed.
 

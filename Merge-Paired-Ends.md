@@ -21,7 +21,7 @@ Base pairs to be merged are marked with '*'.
 ```
 
 ### Edit Based:
-Goes through all of the possible merge positions and finds the position with the maximum number of matches, and if there are many, find the position with the minimum edit distance, and if there are still many, use the first position found.
+Goes through all of the possible merge positions and finds the position with the minimum number of edits, and if there are many, use the longest location found.
 
 ### Probability Based ```-pM```:
 Finds the merge location that has the highest probability of matching and merges at that location. This algorithm also allows semi-global alignment.

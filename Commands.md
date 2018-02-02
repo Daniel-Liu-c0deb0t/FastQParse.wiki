@@ -42,9 +42,9 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 
  - ```-u```: Specify a number after to use that number as the UMI sequence length. If this command is not specified, the default UMI length is 12 bp. This command is only applicable when index files are also specified.
 
- - ```-kB```: Keep barcode sequences after demultiplexing. By default they are removed.
+ - ```-tB```: Keep barcode sequences after demultiplexing. By default they are removed.
 
- - ```-kE```: Keep enzyme sequences after demultiplexing. By default they are removed.
+ - ```-tE```: Keep enzyme sequences after demultiplexing. By default they are removed.
 
  - ```-Q```: Threshold for removing sequences with lower quality. By default uses algorithm 1 (averages the quality scores for each read, so reads with the average score less than the threshold will be removed).
 
@@ -86,11 +86,11 @@ Click [here](https://github.com/Daniel-Liu-c0deb0t/FastQParse/wiki/Algorithms) f
 
  - ```-S```: Only allow a single barcode match for a read. If there are multiple matches then the read is undetermined.
 
- - ```-rQ```: Remove reads that are not quality trimmed.
+ - ```-tQ```: Remove reads that are not quality trimmed.
 
- - ```-rA```: Remove reads that does not contain any adapters.
+ - ```-tA```: Remove reads that does not contain any adapters.
 
- - ```-rM```: Remove reads that are not merged.
+ - ```-tM```: Remove reads that are not merged.
 
  - ```-R```: Check reversed reads for enzymes and barcodes (if applicable). Be sure to use this command when providing a sample file that also contains reversed barcodes or enzymes.
 

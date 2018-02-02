@@ -12,7 +12,7 @@
 ### Order of Operations:
 1. Remove reads with 'N' or with a large percent of it being 'N' (```-N```).
 2. Remove reads with lower overall quality (```-Q```).
-3. Match and keep or remove barcode and enzyme (```-kB``` and ```-kE```).
+3. Match and keep or remove barcode and enzyme (```-tB``` and ```-tE``` to remove).
 4. Trim 'N' (```-n```).
 5. Quality trim (```-q```).
 6. Remove adapters (```-a``` and ```-A``` and ```-z``` and ```-Z```).
